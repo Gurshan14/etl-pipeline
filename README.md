@@ -135,3 +135,5 @@ wrapper keys tried: `data`, `rows`, `records`, `results`, `items`.
 - schema validation stops reporting after 50 errors per source so it doesn't spam the log
 - the output sqlite uses TEXT columns for everything - sqlite's flexible typing handles it fine downstream
 - pipeline keeps running if one source fails, just logs the error and moves on
+
+# released to github after working on it for a while
