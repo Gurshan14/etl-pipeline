@@ -9,7 +9,7 @@ multi-source ETL pipeline that pulls from CSV, JSON, Parquet, and SQLite, valida
 - **extracts** data from 4 source types (csv, json, parquet, sql)
 - **validates** each source against a schema you define
 - **loads** everything into a single sqlite output database
-- **tracks lineage** — logs every source, row count, checksum, and any errors to a json file
+- **tracks lineage** - logs every source, row count, checksum, and any errors to a json file
 
 ---
 
@@ -19,7 +19,7 @@ multi-source ETL pipeline that pulls from CSV, JSON, Parquet, and SQLite, valida
 pip install pandas pyarrow   # only needed for parquet support, everything else is stdlib
 ```
 
-no other dependencies. csv, json, sqlite3, hashlib — all in stdlib.
+no other dependencies. csv, json, sqlite3, hashlib - all in stdlib.
 
 ---
 
@@ -131,7 +131,7 @@ wrapper keys tried: `data`, `rows`, `records`, `results`, `items`.
 ## notes
 
 - csv values are auto-coerced to int/float where possible (csv gives everything as strings)
-- null/missing values are allowed by default — change `validate_schema` if you want strict not-null checks
+- null/missing values are allowed by default - change `validate_schema` if you want strict not-null checks
 - schema validation stops reporting after 50 errors per source so it doesn't spam the log
-- the output sqlite uses TEXT columns for everything — sqlite's flexible typing handles it fine downstream
+- the output sqlite uses TEXT columns for everything - sqlite's flexible typing handles it fine downstream
 - pipeline keeps running if one source fails, just logs the error and moves on
